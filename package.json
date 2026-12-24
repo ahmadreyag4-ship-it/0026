@@ -1,0 +1,43 @@
+{
+  "name": "htn-prime-commerce",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspace apps/api && npm run build --workspace apps/web",
+    "extract": "node scripts/extract-products-from-html.mjs ../index_completed_smart_accessories.html",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "seed:db": "node scripts/seed-db.mjs",
+    "docker:up": "docker compose --profile https up -d --build",
+    "docker:down": "docker compose down",
+    "preview:html": "node scripts/create-offline-preview.mjs",
+    "pack:release": "node scripts/pack-release.mjs",
+    "test:ui": "node scripts/ui-smoke.mjs",
+    "test:search": "node scripts/test-search-normalize.mjs",
+    "admin:create": "node scripts/create-admin.mjs",
+    "db:deploy": "prisma migrate deploy",
+    "setup": "node scripts/setup.mjs",
+    "db:backup": "node scripts/backup-db.mjs",
+    "test:server": "node scripts/test-server.mjs",
+    "sync:counts": "node scripts/sync-category-counts.mjs",
+    "test:storefront-counts": "node scripts/test-storefront-counts.mjs",
+    "test:preview": "node scripts/test-preview.mjs",
+    "test:payments": "node scripts/test-payments.mjs",
+    "test:messaging": "node scripts/test-messaging.mjs",
+    "files:backup": "node scripts/backup-files.mjs",
+    "check:launch": "node scripts/check-launch.mjs",
+    "test:hidden-brands": "node scripts/test-hidden-brands.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.64.1",
+    "prisma": "^5.22.0"
+  },
+  "engines": {
+    "node": ">=22.14"
+  }
+}
