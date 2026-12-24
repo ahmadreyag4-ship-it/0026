@@ -1,0 +1,17 @@
+{$STORE_DOMAIN} {
+  encode zstd gzip
+  request_body {
+    max_size 24MB
+  }
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy strict-origin-when-cross-origin
+    X-Frame-Options SAMEORIGIN
+    # علامت ? یعنی اگر خود اپلیکیشن هدر را فرستاده بود، مقدار upstream حفظ شود.
+    ?Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    ?Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()"
+    ?Cross-Origin-Opener-Policy same-origin
+    ?Cross-Origin-Resource-Policy same-origin
+  }
+  reverse_proxy web:3000
+}
